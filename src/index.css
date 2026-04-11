@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #fbf9f7; /* Slightly deeper background for white card pop */
+  --color-surface: #f2ede8;    /* More defined surface color */
+  --color-ink: #111111;       /* Deepest charcoal for maximum readability */
+  --color-accent: #a68244;    /* Stronger gold for better visibility */
+  --color-border: #d8d1c9;    /* More defined border */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-ink font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white border border-border/80 rounded-xl shadow-[0_15px_50px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500;
+  }
+  
+  .premium-button {
+    @apply px-7 py-3 rounded-full font-bold transition-all duration-300 text-[10px] uppercase tracking-[0.25em];
+  }
+  
+  .premium-button-primary {
+    @apply bg-ink text-white hover:bg-accent hover:shadow-2xl active:scale-[0.97];
+  }
+  
+  .premium-button-outline {
+    @apply border-2 border-border text-ink hover:bg-surface active:scale-[0.97];
+  }
+  
+  .premium-badge {
+    @apply px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-[0.15em] border-2 shadow-sm;
+  }
+}

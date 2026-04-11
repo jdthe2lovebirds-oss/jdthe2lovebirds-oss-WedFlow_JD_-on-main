@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Wedding Event",
+      "description": "A wedding event record",
+      "type": "object",
+      "properties": {
+        "couple": { "type": "string" },
+        "bride": { "type": "string" },
+        "groom": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "venue": { "type": "string" },
+        "city": { "type": "string" },
+        "status": { 
+          "type": "string", 
+          "enum": ["Upcoming", "In Progress", "Selection", "Editing", "Delivered"] 
+        },
+        "photographer": { "type": "string" },
+        "videographer": { "type": "string" },
+        "editor": { "type": "string" },
+        "drone": { "type": "string" },
+        "albumDesigner": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["couple", "date", "status", "createdBy"]
+    },
+    "Resource": {
+      "title": "Creative Resource",
+      "description": "A creative professional (photographer, editor, etc.)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "city": { "type": "string" },
+        "availability": { "type": "string" },
+        "speed": { "type": "string" },
+        "rating": { "type": "string" }
+      },
+      "required": ["name", "role"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about the administrative user",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["fullName", "email"]
+    },
+    "Selection": {
+      "title": "Photo Selection",
+      "description": "Status of photo selection for an event",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "couple": { "type": "string" },
+        "total": { "type": "number" },
+        "selected": { "type": "number" },
+        "target": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["eventId", "couple"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Wedding events"
+    },
+    "/resources/{resourceId}": {
+      "schema": "Resource",
+      "description": "Creative resources"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/selections/{selectionId}": {
+      "schema": "Selection",
+      "description": "Photo selection tracking"
+    }
+  }
+}
